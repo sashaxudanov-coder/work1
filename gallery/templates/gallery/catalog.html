@@ -1,0 +1,42 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Живопись<br>XIX–XX веков</h1>
+    <p>Пейзажи, портреты и натюрморты из коллекции Чикагского института искусств.</p>
+    <a class="button" href="#collection">Смотреть картины <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure class="hero-art">
+    <a href="{% url 'gallery:painting' featured.slug %}">
+      <img src="{% static featured.image %}" alt="{{ featured.alt }}">
+    </a>
+    <figcaption>{{ featured.artist }} · {{ featured.year }}</figcaption>
+  </figure>
+</section>
+<section id="collection" aria-labelledby="collection-title">
+  <div class="collection-heading">
+    <div>
+      <h2 id="collection-title">Коллекция</h2>
+      <p class="current-genre">Выбранный жанр — {{ selected_genre }}</p>
+    </div>
+    <form method="post" action="{% url 'gallery:catalog' %}#collection" class="filter">
+      {% csrf_token %}
+      <div>{{ form.genre.label_tag }}{{ form.genre }}</div>
+      <button class="button" type="submit">Сохранить выбор</button>
+      {% if form.genre.errors %}<div class="form-errors">{{ form.genre.errors }}</div>{% endif %}
+    </form>
+  </div>
+  <div class="works">
+    {% for work in paintings %}
+      <article class="card">
+        <a href="{% url 'gallery:painting' work.slug %}">
+          <img src="{% static work.image %}" alt="{{ work.alt }}" loading="lazy">
+          <h3>{{ work.title }}</h3>
+        </a>
+        <p>{{ work.artist }} · {{ work.year }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

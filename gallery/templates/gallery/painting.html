@@ -1,0 +1,16 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+{% block title %}{{ work.title }} — Полотно{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'gallery:catalog' %}#collection">← К коллекции</a>
+<article class="detail">
+  <figure class="detail-picture"><img src="{% static work.image %}" alt="{{ work.alt }}"></figure>
+  <div class="detail-copy">
+    <p class="genre">{{ genre }}</p>
+    <h1>{{ work.title }}</h1>
+    <p class="byline">{{ work.artist }} · {{ work.year }}</p>
+    <p>{{ work.description }}</p>
+    <p><a href="{{ work.source }}">Карточка в каталоге музея ↗</a></p>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Галерея «Полотно»{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'gallery/style.css' %}">
+</head>
+<body>
+  <header class="shell header">
+    <a href="{% url 'gallery:catalog' %}" class="brand">Полотно</a>
+    <nav aria-label="Основное меню"><a href="{% url 'gallery:catalog' %}#collection">Коллекция</a></nav>
+  </header>
+  <main class="shell">{% block content %}{% endblock %}</main>
+  <footer class="shell footer">Репродукции из коллекции Чикагского института искусств</footer>
+</body>
+</html>
